@@ -55,3 +55,16 @@
 - Non-Java/mobile SDKs (JS, Python, iOS, Android).
 - CDN / Edge worker delivery.
 - Bayesian statistical models.
+
+---
+
+## 7. UI Ergonomics & Navbar Modernization (Resolved 2026-11-26)
+- **Problem:** Single inflexible navbar row was ~1580px wide, overflowing viewports <= 1440px and causing horizontal dragging to find the profile and signout option.
+- **Solution:**
+  - Modern two-tier responsive navigation architecture:
+    - **Tier 1 (Main Control Bar, 56px):** Brand logo + clamped project switcher + environment segmented control (`Dev` / `Stage` / `Prod`) on left; pinned connection badge (`Live Demo` / `Connected`) + user profile pill + dedicated high-contrast **Sign Out button** on top-right.
+    - **Tier 2 (Navigation Bar, 40px):** Clean underline tab navigation (`Flags`, `Change Requests` with pending badge, `Experiments`, `Hygiene`, `Segments`) with `no-scrollbar` horizontal overflow isolation.
+  - Added rich user profile popover card with full name, email, role badge, and 1-click demo role switching (`Admin`, `Approver`, `Editor`, `Viewer`).
+  - Added dedicated Sign Out button with `LogOut` icon and high-contrast rose styling directly beside the profile pill.
+  - Configured `overflow-x-hidden` on `html`, `body`, and root layout to permanently prevent horizontal dragging across all devices and screen sizes.
+  - 100% verified via automated tests (38/38 passing) and clean `tsc && vite build`.

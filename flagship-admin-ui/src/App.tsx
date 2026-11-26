@@ -96,7 +96,7 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col overflow-x-hidden">
       <Navbar
         user={user}
         projects={projects}
@@ -115,6 +115,7 @@ export const App: React.FC = () => {
           }
         }}
         onLogout={handleLogout}
+        onSwitchUser={(u) => setUser(u)}
         pendingCrCount={pendingCrCount}
       />
 

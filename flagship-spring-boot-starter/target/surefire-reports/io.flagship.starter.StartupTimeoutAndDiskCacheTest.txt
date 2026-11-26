@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: io.flagship.starter.StartupTimeoutAndDiskCacheTest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.362 s -- in io.flagship.starter.StartupTimeoutAndDiskCacheTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.410 s -- in io.flagship.starter.StartupTimeoutAndDiskCacheTest
