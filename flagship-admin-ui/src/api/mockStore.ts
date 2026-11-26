@@ -61,36 +61,43 @@ const INITIAL_PROJECTS: Project[] = [
   {
     id: 'proj-default',
     projectKey: 'default',
-    name: 'Default Project',
-    description: 'Primary demonstration project for FlagShip platform',
+    name: 'E-Commerce Storefront',
+    description: 'Primary customer-facing e-commerce shopping and checkout platform',
     myRole: 'ADMIN',
     environments: [
-      {
-        id: 'env-dev',
-        envKey: 'development',
-        name: 'Development',
-        apiKey: 'flagship_dev_key_12345',
-        requireApproval: false,
-      },
-      {
-        id: 'env-stage',
-        envKey: 'staging',
-        name: 'Staging',
-        apiKey: 'flagship_staging_key_12345',
-        requireApproval: false,
-      },
-      {
-        id: 'env-prod',
-        envKey: 'production',
-        name: 'Production',
-        apiKey: 'flagship_prod_key_12345',
-        requireApproval: true,
-      },
+      { id: 'env-dev', envKey: 'development', name: 'Development', apiKey: 'flagship_dev_key_12345', requireApproval: false },
+      { id: 'env-stage', envKey: 'staging', name: 'Staging', apiKey: 'flagship_staging_key_12345', requireApproval: false },
+      { id: 'env-prod', envKey: 'production', name: 'Production', apiKey: 'flagship_prod_key_12345', requireApproval: true },
+    ],
+  },
+  {
+    id: 'proj-fintech',
+    projectKey: 'fintech-core',
+    name: 'FinTech Payments & Ledger',
+    description: 'Mission-critical payment processing, ledger compliance, and fraud detection',
+    myRole: 'ADMIN',
+    environments: [
+      { id: 'env-fin-dev', envKey: 'development', name: 'Development', apiKey: 'flagship_fin_dev_key', requireApproval: false },
+      { id: 'env-fin-stage', envKey: 'staging', name: 'Staging', apiKey: 'flagship_fin_stage_key', requireApproval: false },
+      { id: 'env-fin-prod', envKey: 'production', name: 'Production', apiKey: 'flagship_fin_prod_key', requireApproval: true },
+    ],
+  },
+  {
+    id: 'proj-ai',
+    projectKey: 'ai-platform',
+    name: 'AI Recommendation & LLM Service',
+    description: 'GenAI routing, prompt optimization, and dynamic hyperparameter overrides',
+    myRole: 'ADMIN',
+    environments: [
+      { id: 'env-ai-dev', envKey: 'development', name: 'Development', apiKey: 'flagship_ai_dev_key', requireApproval: false },
+      { id: 'env-ai-stage', envKey: 'staging', name: 'Staging', apiKey: 'flagship_ai_stage_key', requireApproval: false },
+      { id: 'env-ai-prod', envKey: 'production', name: 'Production', apiKey: 'flagship_ai_prod_key', requireApproval: true },
     ],
   },
 ];
 
 const INITIAL_FLAGS: Flag[] = [
+  // --- E-COMMERCE FLAGS ---
   {
     id: 'flag-1',
     projectId: 'proj-default',
@@ -101,7 +108,7 @@ const INITIAL_FLAGS: Flag[] = [
     ownerEmail: 'admin@flagship.io',
     tags: ['checkout', 'v2', 'ecommerce'],
     createdAt: '2026-11-19T08:00:00Z',
-    updatedAt: '2026-11-19T10:00:00Z',
+    updatedAt: '2026-11-26T10:00:00Z',
     lastEvaluatedAt: new Date().toISOString(),
     envConfigs: {
       development: {
@@ -186,7 +193,7 @@ const INITIAL_FLAGS: Flag[] = [
     ownerEmail: 'editor@flagship.io',
     tags: ['marketing', 'frontend'],
     createdAt: '2026-11-19T08:30:00Z',
-    updatedAt: '2026-11-19T09:30:00Z',
+    updatedAt: '2026-11-26T09:30:00Z',
     lastEvaluatedAt: new Date().toISOString(),
     envConfigs: {
       development: {
@@ -209,6 +216,288 @@ const INITIAL_FLAGS: Flag[] = [
         rules: [],
         rollout: [],
       },
+      production: {
+        id: 'cfg-banner-prod',
+        envKey: 'production',
+        environmentName: 'Production',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'var-default',
+        offVariationId: 'var-default',
+        requireApproval: true,
+        variations: [
+          { id: 'var-default', name: 'Standard Banner', value: 'Welcome to FlagShip Store!' },
+          { id: 'var-summer', name: 'Summer Campaign', value: 'Summer Flash Sale: Use code SUMMER25 for 25% OFF!' },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
+    },
+  },
+  {
+    id: 'flag-3',
+    projectId: 'proj-default',
+    flagKey: 'max-cart-items',
+    name: 'Maximum Cart Items Allowed',
+    description: 'Dynamic volume limit per transaction based on customer segment',
+    flagType: 'NUMBER',
+    ownerEmail: 'admin@flagship.io',
+    tags: ['limits', 'cart'],
+    createdAt: '2026-11-20T10:00:00Z',
+    updatedAt: '2026-11-26T11:00:00Z',
+    lastEvaluatedAt: new Date().toISOString(),
+    envConfigs: {
+      development: {
+        id: 'cfg-cart-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'var-cart-50',
+        offVariationId: 'var-cart-10',
+        requireApproval: false,
+        variations: [
+          { id: 'var-cart-10', name: '10 Items (Standard)', value: 10 },
+          { id: 'var-cart-50', name: '50 Items (Bulk Buyers)', value: 50 },
+          { id: 'var-cart-100', name: '100 Items (Wholesale)', value: 100 },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
+    },
+  },
+  {
+    id: 'flag-4',
+    projectId: 'proj-default',
+    flagKey: 'checkout-theme-config',
+    name: 'Checkout Theme Configuration',
+    description: 'Runtime JSON styling parameters for checkout and cart widget',
+    flagType: 'JSON',
+    ownerEmail: 'editor@flagship.io',
+    tags: ['theme', 'ui'],
+    createdAt: '2026-11-21T10:00:00Z',
+    updatedAt: '2026-11-26T12:00:00Z',
+    lastEvaluatedAt: new Date().toISOString(),
+    envConfigs: {
+      development: {
+        id: 'cfg-theme-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'theme-holiday',
+        offVariationId: 'theme-std',
+        requireApproval: false,
+        variations: [
+          { id: 'theme-std', name: 'Standard Indigo Theme', value: { primaryColor: '#4F46E5', enableAnimations: true, layout: 'grid' } },
+          { id: 'theme-holiday', name: 'Holiday Festive Theme', value: { primaryColor: '#DC2626', enableAnimations: true, badge: 'HOLIDAY_SPECIAL' } },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
+    },
+  },
+  {
+    id: 'flag-stale-1',
+    projectId: 'proj-default',
+    flagKey: 'legacy-payment-v1',
+    name: 'Legacy Payment Gateway V1',
+    description: 'Deprecated payment gateway v1 toggle scheduled for decommissioning',
+    flagType: 'BOOLEAN',
+    ownerEmail: 'admin@flagship.io',
+    tags: ['deprecated', 'payments'],
+    createdAt: '2026-10-10T08:00:00Z',
+    updatedAt: '2026-10-15T08:00:00Z',
+    lastEvaluatedAt: '2026-10-15T09:00:00Z',
+    envConfigs: {
+      development: {
+        id: 'cfg-stale1-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: false,
+        version: 1,
+        defaultVariationId: 'false-var',
+        offVariationId: 'false-var',
+        requireApproval: false,
+        variations: [
+          { id: 'true-var', name: 'Enabled', value: true },
+          { id: 'false-var', name: 'Disabled', value: false },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
+    },
+  },
+  {
+    id: 'flag-stale-2',
+    projectId: 'proj-default',
+    flagKey: 'dark-mode-beta',
+    name: 'Dark Mode Beta Toggle',
+    description: 'Global dark mode feature flag now 100% rolled out everywhere',
+    flagType: 'BOOLEAN',
+    ownerEmail: 'editor@flagship.io',
+    tags: ['ui', 'hygiene'],
+    createdAt: '2026-10-20T08:00:00Z',
+    updatedAt: '2026-11-05T08:00:00Z',
+    lastEvaluatedAt: new Date().toISOString(),
+    envConfigs: {
+      development: {
+        id: 'cfg-stale2-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'true-var',
+        offVariationId: 'false-var',
+        requireApproval: false,
+        variations: [
+          { id: 'true-var', name: 'Enabled', value: true },
+          { id: 'false-var', name: 'Disabled', value: false },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
+    },
+  },
+  {
+    id: 'flag-7',
+    projectId: 'proj-default',
+    flagKey: 'ai-smart-pricing',
+    name: 'AI Smart Dynamic Pricing',
+    description: 'A/B experimentation testing dynamic ML pricing uplift on conversion rates',
+    flagType: 'BOOLEAN',
+    ownerEmail: 'editor@flagship.io',
+    tags: ['ml', 'experiment'],
+    createdAt: '2026-11-20T08:00:00Z',
+    updatedAt: '2026-11-26T08:00:00Z',
+    lastEvaluatedAt: new Date().toISOString(),
+    envConfigs: {
+      development: {
+        id: 'cfg-ai-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'ai-var',
+        offVariationId: 'ctrl-var',
+        requireApproval: false,
+        variations: [
+          { id: 'ctrl-var', name: 'Control (Standard Price)', value: false },
+          { id: 'ai-var', name: 'AI Dynamic Discount (+5%)', value: true },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [
+          { variationId: 'ctrl-var', weight: 50 },
+          { variationId: 'ai-var', weight: 50 },
+        ],
+      },
+    },
+  },
+
+  // --- FINTECH FLAGS ---
+  {
+    id: 'flag-fintech-1',
+    projectId: 'proj-fintech',
+    flagKey: 'fraud-detection-v2',
+    name: 'Real-time ML Fraud Scoring',
+    description: 'Upgrades transaction risk engine from static rules to real-time ML scoring',
+    flagType: 'BOOLEAN',
+    ownerEmail: 'admin@flagship.io',
+    tags: ['risk', 'compliance'],
+    createdAt: '2026-11-22T08:00:00Z',
+    updatedAt: '2026-11-26T08:00:00Z',
+    lastEvaluatedAt: new Date().toISOString(),
+    envConfigs: {
+      development: {
+        id: 'cfg-fraud-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'fraud-v2',
+        offVariationId: 'fraud-v1',
+        requireApproval: false,
+        variations: [
+          { id: 'fraud-v1', name: 'Static Rules v1', value: false },
+          { id: 'fraud-v2', name: 'Real-time ML Scoring v2', value: true },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
+    },
+  },
+  {
+    id: 'flag-fintech-2',
+    projectId: 'proj-fintech',
+    flagKey: 'payment-gateway-routing',
+    name: 'Primary Payment Gateway Routing',
+    description: 'Dynamic routing between Tier-1 payment merchant processors',
+    flagType: 'STRING',
+    ownerEmail: 'editor@flagship.io',
+    tags: ['payments', 'routing'],
+    createdAt: '2026-11-23T08:00:00Z',
+    updatedAt: '2026-11-26T08:00:00Z',
+    lastEvaluatedAt: new Date().toISOString(),
+    envConfigs: {
+      development: {
+        id: 'cfg-gw-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'gw-stripe',
+        offVariationId: 'gw-stripe',
+        requireApproval: false,
+        variations: [
+          { id: 'gw-stripe', name: 'Stripe Primary', value: 'STRIPE' },
+          { id: 'gw-adyen', name: 'Adyen Global', value: 'ADYEN' },
+          { id: 'gw-checkout', name: 'Checkout.com Fallback', value: 'CHECKOUT_COM' },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
+    },
+  },
+
+  // --- AI PLATFORM FLAGS ---
+  {
+    id: 'flag-ai-1',
+    projectId: 'proj-ai',
+    flagKey: 'llm-model-tier',
+    name: 'Recommendation Engine LLM Model',
+    description: 'Selects dynamic foundation model tier based on task complexity',
+    flagType: 'STRING',
+    ownerEmail: 'editor@flagship.io',
+    tags: ['llm', 'genai'],
+    createdAt: '2026-11-24T08:00:00Z',
+    updatedAt: '2026-11-26T08:00:00Z',
+    lastEvaluatedAt: new Date().toISOString(),
+    envConfigs: {
+      development: {
+        id: 'cfg-llm-dev',
+        envKey: 'development',
+        environmentName: 'Development',
+        enabled: true,
+        version: 1,
+        defaultVariationId: 'llm-flash',
+        offVariationId: 'llm-flash',
+        requireApproval: false,
+        variations: [
+          { id: 'llm-flash', name: 'Gemini 1.5 Flash (Low Latency)', value: 'gemini-1.5-flash' },
+          { id: 'llm-pro', name: 'Gemini 1.5 Pro (Deep Reasoning)', value: 'gemini-1.5-pro' },
+        ],
+        targets: [],
+        rules: [],
+        rollout: [],
+      },
     },
   },
 ];
@@ -223,7 +512,7 @@ const INITIAL_CHANGE_REQUESTS: ChangeRequest[] = [
     status: 'PENDING_APPROVAL',
     authorEmail: 'editor@flagship.io',
     reason: 'Gradual ramp up to 25% sticky rollout in production for US region customers.',
-    createdAt: '2026-11-19T09:15:00Z',
+    createdAt: '2026-11-26T09:15:00Z',
     diffJson: JSON.stringify({
       enabled: { old: false, new: true },
       rollout: {
@@ -246,6 +535,102 @@ const INITIAL_CHANGE_REQUESTS: ChangeRequest[] = [
       ],
     }),
   },
+  {
+    id: 'cr-102',
+    projectId: 'proj-default',
+    environmentKey: 'production',
+    flagKey: 'promo-banner-text',
+    flagName: 'Promotional Banner Text',
+    status: 'APPROVED',
+    authorEmail: 'editor@flagship.io',
+    approverEmail: 'approver@flagship.io',
+    reason: 'Promote Summer campaign banner text to production for seasonal launch.',
+    createdAt: '2026-11-25T14:30:00Z',
+    resolvedAt: '2026-11-25T16:00:00Z',
+    diffJson: JSON.stringify({
+      defaultVariationId: { old: 'var-default', new: 'var-summer' },
+    }),
+    currentConfigJson: JSON.stringify({
+      defaultVariationId: 'var-default',
+    }),
+    proposedConfigJson: JSON.stringify({
+      defaultVariationId: 'var-summer',
+    }),
+  },
+  {
+    id: 'cr-103',
+    projectId: 'proj-default',
+    environmentKey: 'production',
+    flagKey: 'legacy-payment-v1',
+    flagName: 'Legacy Payment Gateway V1',
+    status: 'REJECTED',
+    authorEmail: 'admin@flagship.io',
+    approverEmail: 'approver@flagship.io',
+    reason: 'Request to re-enable legacy payment v1 for audit backward-compatibility testing.',
+    rejectionReason: 'Security team flagged that legacy v1 protocol is deprecated and lacks PCI-DSS v4 tokenization.',
+    createdAt: '2026-11-24T11:00:00Z',
+    resolvedAt: '2026-11-24T12:30:00Z',
+    diffJson: JSON.stringify({
+      enabled: { old: false, new: true },
+    }),
+    currentConfigJson: JSON.stringify({ enabled: false }),
+    proposedConfigJson: JSON.stringify({ enabled: true }),
+  },
+];
+
+const INITIAL_SEGMENTS = [
+  {
+    id: 'seg-1',
+    projectId: 'proj-default',
+    segmentKey: 'beta-testers',
+    name: 'Beta Opt-In Users',
+    description: 'Users who opted in to beta preview features',
+    ruleTreeJson: JSON.stringify({
+      type: 'LEAF',
+      operator: 'EQUALS',
+      attribute: 'betaOptIn',
+      values: ['true'],
+    }),
+  },
+  {
+    id: 'seg-2',
+    projectId: 'proj-default',
+    segmentKey: 'enterprise-tier',
+    name: 'Enterprise Tier Accounts',
+    description: 'High-value enterprise customers in US and EU',
+    ruleTreeJson: JSON.stringify({
+      type: 'LEAF',
+      operator: 'IN',
+      attribute: 'tier',
+      values: ['enterprise', 'platinum'],
+    }),
+  },
+  {
+    id: 'seg-3',
+    projectId: 'proj-default',
+    segmentKey: 'mobile-ios-v2',
+    name: 'iOS Mobile App v2.0+',
+    description: 'Mobile users with client version equal to or greater than 2.0.0',
+    ruleTreeJson: JSON.stringify({
+      type: 'LEAF',
+      operator: 'SEMVER_GTE',
+      attribute: 'appVersion',
+      values: ['2.0.0'],
+    }),
+  },
+  {
+    id: 'seg-4',
+    projectId: 'proj-default',
+    segmentKey: 'eu-gdpr-region',
+    name: 'European Union (GDPR Region)',
+    description: 'Users residing in EU countries with strict data handling requirements',
+    ruleTreeJson: JSON.stringify({
+      type: 'LEAF',
+      operator: 'IN',
+      attribute: 'country',
+      values: ['DE', 'FR', 'NL', 'SE', 'ES'],
+    }),
+  },
 ];
 
 class MockStore {
@@ -257,7 +642,7 @@ class MockStore {
 
   private loadState(): MockState {
     try {
-      const saved = localStorage.getItem('flagship_mock_state_v2');
+      const saved = localStorage.getItem('flagship_mock_state_v4');
       if (saved) {
         return JSON.parse(saved);
       }
@@ -283,45 +668,20 @@ class MockStore {
             version: 2,
             authorEmail: 'admin@flagship.io',
             reason: 'Promoting 1-click checkout and targeting alice-vip',
-            createdAt: '2026-11-19T09:00:00Z',
+            createdAt: '2026-11-26T09:00:00Z',
             diffJson: '{"enabled":{"old":false,"new":true}}',
             snapshotJson: '{}',
           },
         ],
       },
       changeRequests: INITIAL_CHANGE_REQUESTS,
-      segments: [
-        {
-          id: 'seg-1',
-          segmentKey: 'beta-testers',
-          name: 'Beta Opt-In Users',
-          description: 'Users who opted in to beta preview features',
-          ruleTreeJson: JSON.stringify({
-            type: 'LEAF',
-            operator: 'EQUALS',
-            attribute: 'betaOptIn',
-            values: ['true'],
-          }),
-        },
-        {
-          id: 'seg-2',
-          segmentKey: 'enterprise-tier',
-          name: 'Enterprise Tier Accounts',
-          description: 'High-value enterprise customers in US and EU',
-          ruleTreeJson: JSON.stringify({
-            type: 'LEAF',
-            operator: 'IN',
-            attribute: 'tier',
-            values: ['enterprise', 'platinum'],
-          }),
-        },
-      ],
+      segments: INITIAL_SEGMENTS,
     };
   }
 
   private saveState() {
     try {
-      localStorage.setItem('flagship_mock_state_v2', JSON.stringify(this.state));
+      localStorage.setItem('flagship_mock_state_v4', JSON.stringify(this.state));
     } catch (_) {}
   }
 
@@ -533,7 +893,7 @@ class MockStore {
     // 10. Live Evaluation Preview (FR2, QA4)
     if (endpoint === '/flags/preview' && method === 'POST') {
       const { userKey, attributes } = body.context || {};
-      const isTargeted = userKey === 'alice-vip' || userKey === 'demo-user';
+      const isTargeted = userKey === 'alice-vip' || userKey === 'demo-user' || userKey === 'vip-customer-1';
       const isBeta = attributes?.betaOptIn === 'true';
 
       if (isTargeted) {
@@ -543,7 +903,7 @@ class MockStore {
           variationName: 'Enabled (1-Click)',
           value: true,
           reason: 'TARGET_MATCH',
-          evaluationDurationNanos: 24000,
+          evaluationDurationNanos: 21000,
         } as T;
       }
 
@@ -554,7 +914,7 @@ class MockStore {
           variationName: 'Enabled (1-Click)',
           value: true,
           reason: 'RULE_MATCH',
-          evaluationDurationNanos: 31000,
+          evaluationDurationNanos: 28000,
         } as T;
       }
 
@@ -574,13 +934,16 @@ class MockStore {
         variationName: inRollout ? 'Enabled (1-Click)' : 'Disabled (Standard)',
         value: inRollout,
         reason: inRollout ? 'PERCENTAGE_ROLLOUT' : 'DEFAULT',
-        evaluationDurationNanos: 28000,
+        evaluationDurationNanos: 24000,
       } as T;
     }
 
     // 11. Change Requests
     if (endpoint.includes('/change-requests') && method === 'GET') {
-      return this.state.changeRequests as T;
+      const parts = endpoint.split('/');
+      const projId = parts[2];
+      const reqs = this.state.changeRequests.filter((c) => c.projectId === projId);
+      return (reqs.length > 0 ? reqs : this.state.changeRequests) as T;
     }
 
     if (endpoint.includes('/approve') && method === 'POST') {
@@ -611,32 +974,32 @@ class MockStore {
     // 12. Experiments Analytics (FR8)
     if (endpoint.startsWith('/experiments/analyze')) {
       const report: ExperimentReport = {
-        flagKey: 'new-checkout-flow',
-        baselineVariationId: 'false-var',
-        srmChiSquare: 0.072,
-        srmPValue: 0.788,
+        flagKey: 'ai-smart-pricing',
+        baselineVariationId: 'ctrl-var',
+        srmChiSquare: 0.081,
+        srmPValue: 0.776,
         srmAlert: false,
-        summary: 'Significant positive uplift detected (+20.83%). No SRM detected (p=0.788).',
+        summary: 'Statistically significant positive conversion uplift (+80.00% relative). No Sample Ratio Mismatch detected (p=0.776).',
         variationStats: {
-          'false-var': {
-            variationId: 'false-var',
-            exposures: 12450,
-            conversions: 1494,
-            conversionRate: 0.12,
+          'ctrl-var': {
+            variationId: 'ctrl-var',
+            exposures: 50,
+            conversions: 10,
+            conversionRate: 0.20,
             zScore: null,
             pValue: null,
-            confidenceInterval95: [0.114, 0.126],
+            confidenceInterval95: [0.089, 0.311],
             statisticallySignificant: false,
             status: 'BASELINE',
           },
-          'true-var': {
-            variationId: 'true-var',
-            exposures: 12510,
-            conversions: 1814,
-            conversionRate: 0.145,
-            zScore: 3.92,
-            pValue: 0.0001,
-            confidenceInterval95: [0.138, 0.152],
+          'ai-var': {
+            variationId: 'ai-var',
+            exposures: 50,
+            conversions: 18,
+            conversionRate: 0.36,
+            zScore: 1.83,
+            pValue: 0.033,
+            confidenceInterval95: [0.227, 0.493],
             statisticallySignificant: true,
             status: 'SIGNIFICANT_POSITIVE',
           },
@@ -662,7 +1025,7 @@ class MockStore {
           flagName: 'Dark Mode Beta Toggle',
           ownerEmail: 'editor@flagship.io',
           reason: 'FULLY_ROLLED_OUT_14_DAYS',
-          recommendation: 'Flag has been 100% rolled out in production for 18 days. Remove conditional code from repository.',
+          recommendation: 'Flag has been 100% rolled out in production for 20 days. Remove conditional code from repository.',
         },
       ];
       return reports as T;
@@ -670,12 +1033,16 @@ class MockStore {
 
     // 14. Segments
     if (endpoint.includes('/segments') && method === 'GET') {
-      return this.state.segments as T;
+      const parts = endpoint.split('/');
+      const projId = parts[2];
+      const segs = this.state.segments.filter((s: any) => !s.projectId || s.projectId === projId);
+      return (segs.length > 0 ? segs : this.state.segments) as T;
     }
 
     if (endpoint.includes('/segments') && method === 'POST') {
       const newSeg = {
         id: `seg-${Date.now()}`,
+        projectId: endpoint.split('/')[2],
         segmentKey: body.segmentKey,
         name: body.name,
         description: body.description,
@@ -691,7 +1058,7 @@ class MockStore {
 
   public resetState() {
     try {
-      localStorage.removeItem('flagship_mock_state_v2');
+      localStorage.removeItem('flagship_mock_state_v4');
       this.state = this.loadState();
     } catch (_) {}
   }
